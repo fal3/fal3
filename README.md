@@ -1,29 +1,48 @@
 # Alex Fallah
 
-iOS engineer in Boston. At [Rocket Mortgage](https://www.rocketmortgage.com) I work on platform tooling, CI/CD, and developer experience, ship releases for the Rocket iOS app, and help the team adopt AI coding tools. Before that I was at Priceline and The RealReal.
+I build Swift tools for coding agents and local-first meeting workflows for [Wisply](https://www.wisply.ai).
 
-On the side I build [Wisply](https://www.wisply.ai), a privacy-first transcription and meeting notes app for macOS and iOS.
+## Try a Swift migration
 
-## Wisply
+A cancelled search finishes late. Can it overwrite the results from a newer search? [Follow the Swift 6 example](https://github.com/fal3/swift-apple-skills/blob/main/skills/swift-concurrency-migration/examples/walkthrough.md) from the compiler error to a passing cancellation test, or install the skill in your project.
 
-- [wisply.ai](https://www.wisply.ai)
-- [wisply-mcp](https://github.com/fal3/wisply-mcp): connect Wisply for Mac to AI coding tools through MCP
-- [wisply-claude-plugin](https://github.com/fal3/wisply-claude-plugin): use your local Wisply recordings in Claude Code
-- [wisply-vscode](https://github.com/fal3/wisply-vscode): Wisply memos and transcripts in VS Code
+```sh
+npx skills add fal3/swift-apple-skills --skill swift-concurrency-migration
+```
 
-## Projects
+The [Swift and Apple platform collection](https://github.com/fal3/swift-apple-skills) also covers [Apple Evaluations](https://github.com/fal3/swift-apple-skills/tree/main/skills/apple-evaluations), [Xcode build diagnostics](https://github.com/fal3/swift-apple-skills/tree/main/skills/xcode-build-diagnostics) and [StoreKit with RevenueCat](https://github.com/fal3/swift-apple-skills/tree/main/skills/storekit-revenuecat).
 
-| Repo | What it does |
-|---|---|
-| [claude-skills-collection](https://github.com/fal3/claude-skills-collection) | 13 Swift and Apple platform skills for coding agents (Claude Code, Codex, Cursor, Copilot, Gemini CLI). Swift concurrency migration, SwiftData and Core Data migrations, memory leak diagnosis, accessibility, App Intents, testing, and more. |
-| [grokbot-jev-skills](https://github.com/fal3/grokbot-jev-skills) | Ten Grok Bot skills that hand small agent decisions (search, mail sorting, triage, routing) to TypeSafe's Jev model. Falls back cleanly when Jev isn't available. |
-| [BlueSkyXMirror](https://github.com/fal3/BlueSkyXMirror) | Mirrors a Bluesky account's posts to X in real time, including images, video, and threads. |
+## Replay nine build updates
+
+Two builds fail. One needs approval. The [Jev skills](https://github.com/fal3/grokbot-jev-skills) demo reports those three events once each and ignores the repeats. Try it offline after cloning, with Python 3.9 or newer and no API key.
+
+```sh
+git clone --depth 1 https://github.com/fal3/grokbot-jev-skills.git
+python3 grokbot-jev-skills/tools/quiet_replay.py
+```
+
+[Compare the rules, Jev and a local model](https://github.com/fal3/grokbot-jev-skills/blob/main/docs/benchmark.md) on the same synthetic updates.
+
+## Ask about a meeting
+
+[Wisply MCP](https://github.com/fal3/wisply-mcp) connects AI apps to Wisply on your Mac. Run `node scripts/try-sample.mjs` in the checkout to search a fictional meeting and get one quote with its title and date. The sample needs no token or personal recordings.
+
+For an editor integration, [quote the last 80 words in Claude Code](https://github.com/fal3/wisply-claude-plugin) or [insert a transcript excerpt in VS Code](https://github.com/fal3/wisply-vscode). [Choose one connector per app](https://www.wisply.ai/docs/mcp/install).
+
+## More projects
+
+- [BlueSkyXMirror](https://github.com/fal3/BlueSkyXMirror) mirrors Bluesky threads to X or a local outbox. Try `npm run demo` after installing dependencies to preview a thread without posting.
+- [RevenueCat on Xcode 27](https://github.com/fal3/revenuecat-xcode27-repro) pairs a known compiler error with a fixed build on iOS and macOS.
 
 ## Contributions
 
-- [amantus-ai/vibetunnel](https://github.com/amantus-ai/vibetunnel): fixed the Test Notification button in the Mac app ([#483](https://github.com/amantus-ai/vibetunnel/pull/483))
-- [ZhgChgLi/XCFolder](https://github.com/ZhgChgLi/XCFolder): fixed path validation for paths with spaces and added a `--skip-safety-check` flag ([#6](https://github.com/ZhgChgLi/XCFolder/pull/6))
+- **OpenClaw** · [Dynamic Bedrock model discovery](https://github.com/openclaw/openclaw/pull/1543) and [the macOS directory rename](https://github.com/openclaw/openclaw/pull/2844)
+- **VibeTunnel** · [Fixed the Mac app’s Test Notification button](https://github.com/amantus-ai/vibetunnel/pull/483)
+- **MobileBuildMCP** · [Corrected the JSON configuration examples](https://github.com/getsentry/MobileBuildMCP/pull/49)
+- **XCFolder** · [Fixed validation for paths with spaces](https://github.com/ZhgChgLi/XCFolder/pull/6)
 
-## Elsewhere
+## About me
+
+I’m an iOS engineer in Boston. At Rocket Mortgage I work on platform tooling, CI/CD, release engineering and developer experience. I previously worked at Priceline and The RealReal.
 
 [X / @itsfallah](https://x.com/itsfallah)
