@@ -12,6 +12,19 @@ npx skills add fal3/swift-apple-skills --skill swift-concurrency-migration
 
 The [Swift and Apple platform collection](https://github.com/fal3/swift-apple-skills) also covers [Apple Evaluations](https://github.com/fal3/swift-apple-skills/tree/main/skills/apple-evaluations), [Xcode build diagnostics](https://github.com/fal3/swift-apple-skills/tree/main/skills/xcode-build-diagnostics) and [StoreKit with RevenueCat](https://github.com/fal3/swift-apple-skills/tree/main/skills/storekit-revenuecat).
 
+## Share an Xcode build
+
+<a href="https://github.com/fal3/MacSlim"><img src="https://raw.githubusercontent.com/fal3/MacSlim/main/docs/macslim.png" width="520" alt="MacSlim connects four terminal requests to one build on macOS."></a>
+
+I built [MacSlim](https://github.com/fal3/MacSlim) so terminals and coding agents on the same Mac can share a build in progress. On my M4 Mac mini, four identical requests for a warm Wisply iOS build finished in a median of **6.84 seconds shared** versus **26.23 seconds queued**. Xcode launched once instead of four times.
+
+[See the benchmark and its limits](https://github.com/fal3/MacSlim/blob/main/BENCHMARKS.md#four-requests-for-one-ios-build) or try the demo without Xcode.
+
+```sh
+git clone --depth 1 https://github.com/fal3/MacSlim.git
+python3 MacSlim/benchmarks/share.py
+```
+
 ## Replay nine build updates
 
 Two builds fail. One needs approval. The [Jev skills](https://github.com/fal3/grokbot-jev-skills) demo reports those three events once each and ignores the repeats. Try it offline after cloning, with Python 3.9 or newer and no API key.
